@@ -1,0 +1,6 @@
+{
+  "name": "Habit tracker",
+  "description": "A cartoon funny-horror habit tracker and counter with a steampunk Nixie tube clock, custom device drawer, and animated egg-drop smoke clouds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
