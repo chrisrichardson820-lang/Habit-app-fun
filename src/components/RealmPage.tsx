@@ -1,13 +1,14 @@
-import { ArrowLeft, Film, Play, SkipForward, Trophy, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Film, Play, SkipForward, Trophy, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { REALM_GAMES, RealmMinigamePlayer } from './realm/RealmMinigames';
+import { ThreeRealm } from './ThreeRealm';
 
 const WALKWAY_VIDEO_SRC = '/assets/realm/walkway.mp4';
 const SECOND_VIDEO_SRC = '/assets/aistudio/ssstik.io_1798303196372_985df5fd.mp4';
 const PASTEL_SKY_SRC =
   '/assets/aistudio/hand-painted-watercolor-sky-cloud-background-with-pastel-colored_41066-3403_08489589.png';
 
-type RealmStage = 'walkway' | 'video2' | 'hub' | 'game';
+type RealmStage = 'walkway' | 'video2' | 'hub' | 'game' | '3d';
 
 interface RealmPageProps {
   onExit: () => void;
@@ -36,6 +37,7 @@ export function RealmPage({ onExit }: RealmPageProps) {
   const [muted, setMuted] = useState(false);
   const [scores, setScores] = useState<Record<string, number>>(loadHighScores);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [show3D, setShow3D] = useState(false);
 
   useEffect(() => {
     try {
@@ -135,6 +137,17 @@ export function RealmPage({ onExit }: RealmPageProps) {
     );
   }
 
+  if (stage === '3d') {
+    return (
+      <ThreeRealm
+        onExit={() => {
+          setShow3D(false);
+          setStage('hub');
+        }}
+      />
+    );
+  }
+
   return (
     <div className="realm-hub-page">
       <img src={PASTEL_SKY_SRC} alt="" className="realm-hub-sky" draggable={false} />
@@ -157,6 +170,17 @@ export function RealmPage({ onExit }: RealmPageProps) {
           >
             <Film size={15} />
             Replay
+          </button>
+          <button
+            type="button"
+            className="realm-pill-btn"
+            onClick={() => {
+              setShow3D(true);
+              setStage('3d');
+            }}
+          >
+            <Zap size={15} />
+            3D Realm
           </button>
         </header>
 

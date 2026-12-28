@@ -63,7 +63,7 @@ export function playGyroSpinUp(durationMs = 1150) {
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.06, now + dur * 0.88);
+    gain.gain.exponentialRampToValueAtTime(0.025, now + dur * 0.88);
     gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
     osc.connect(gain);
@@ -99,7 +99,7 @@ export function playGyroTick() {
     thudOsc.frequency.exponentialRampToValueAtTime(58, now + 0.09);
 
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.setValueAtTime(0.05, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
 
     clickOsc.connect(gain);
@@ -162,8 +162,8 @@ function playLowReverbTail() {
 
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.001, now);
-    env.gain.linearRampToValueAtTime(0.22, now + 0.08);
-    env.gain.setValueAtTime(0.18, now + 0.42);
+    env.gain.linearRampToValueAtTime(0.09, now + 0.08);
+    env.gain.setValueAtTime(0.075, now + 0.42);
     env.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
 
     // Bright electric laser whoosh shimmer into the same reverb
@@ -172,7 +172,7 @@ function playLowReverbTail() {
     beamOsc.frequency.setValueAtTime(520, now);
     beamOsc.frequency.exponentialRampToValueAtTime(110, now + 0.45);
     const beamEnv = ctx.createGain();
-    beamEnv.gain.setValueAtTime(0.09, now);
+    beamEnv.gain.setValueAtTime(0.04, now);
     beamEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
 
     osc1.connect(formant);
@@ -207,7 +207,7 @@ export function playGeekedVoice() {
     const utter = new SpeechSynthesisUtterance('geeked');
     utter.rate = 0.62;
     utter.pitch = 0.12;
-    utter.volume = 0.35;
+    utter.volume = 0.15;
     const voices = window.speechSynthesis.getVoices();
     const preferred =
       voices.find((v) => /david|mark|daniel|alex|fred|en-us/i.test(`${v.name} ${v.lang}`)) ??

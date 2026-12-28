@@ -3556,6 +3556,298 @@
 }
 
 /* =====================================================================
+   Three.js RTX 3D Realm Overlay
+   ===================================================================== */
+.realm-3d-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #020203;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.realm-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.realm-3d-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.realm-3d-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.realm-3d-overlay * {
+  pointer-events: auto;
+}
+
+.realm-3d-card {
+  text-align: center;
+  color: #fff;
+  padding: 32px 24px;
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.82),
+    rgba(7, 10, 18, 0.92)
+  );
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 40px rgba(56, 189, 248, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  max-width: 420px;
+  width: 90vw;
+  animation: realm-3d-card-in 0.45s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+@keyframes realm-3d-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.realm-3d-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+.realm-3d-title {
+  font-family: "Chewy", system-ui, sans-serif;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  margin: 0 0 8px;
+  color: #fff;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+}
+
+.realm-3d-title-over {
+  color: #ff4b5c;
+  text-shadow: 0 0 20px rgba(255, 75, 92, 0.7);
+}
+
+.realm-3d-sub {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.realm-3d-controls {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.realm-3d-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #22d3ee, #0891b2);
+  color: #0b0d14;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.45);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.realm-3d-start-btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 12px 32px rgba(34, 211, 238, 0.65);
+}
+
+.realm-3d-start-btn:active {
+  transform: scale(0.96);
+}
+
+.realm-3d-exit-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 23, 42, 0.6);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.realm-3d-exit-btn:hover {
+  background: rgba(30, 41, 59, 0.8);
+  transform: translateY(-1px);
+}
+
+.realm-3d-exit-btn:active {
+  transform: scale(0.96);
+}
+
+.realm-3d-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.realm-3d-hud-left,
+.realm-3d-hud-right {
+  display: flex;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.realm-3d-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.realm-3d-stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.realm-3d-stat-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.realm-3d-stat-combo .realm-3d-stat-value {
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+}
+
+.realm-3d-stat-time .realm-3d-stat-value {
+  color: #22d3ee;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+.realm-3d-stat-lives .realm-3d-stat-value {
+  color: #ff4b5c;
+  text-shadow: 0 0 12px rgba(255, 75, 92, 0.6);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.realm-3d-over {
+  justify-content: center;
+  align-items: center;
+}
+
+.realm-3d-score {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #facc15;
+  margin: 12px 0 6px;
+  text-shadow: 0 0 24px rgba(250, 204, 21, 0.5);
+}
+
+.realm-3d-combo {
+  font-size: 1.1rem;
+  color: #22d3ee;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+.realm-3d-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.realm-3d-exit-float {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e2e8f0;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.realm-3d-exit-float:hover {
+  background: rgba(30, 41, 59, 0.85);
+  transform: scale(1.08);
+}
+
+.realm-3d-exit-float:active {
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .realm-3d-card {
+    animation: none !important;
+  }
+}
+
+/* =====================================================================
    Realistic Phone Camera Recording Button (Left-Aligned) + Modal View
    ===================================================================== */
 
